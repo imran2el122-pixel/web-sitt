@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Professionnel - IMRANE ABILLOUCH</title>
+    <!-- Police moderne Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables de couleurs - Thème Clair */
+        :root {
+            --primary-color: #1e293b;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --text-color: #334155;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --input-bg: #ffffff;
+        }
+
+        /* Variables de couleurs - Thème Sombre */
+        [data-theme="dark"] {
+            --primary-color: #0f172a;
+            --accent-color: #3b82f6;
+            --accent-hover: #60a5fa;
+            --text-color: #cbd5e1;
+            --bg-light: #020617;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --input-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* 1. Barre de progression supérieure */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 100;
+        }
+        .progress-bar {
+            height: 4px;
+            background: var(--accent-color);
+            width: 0%;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Bouton Mode Sombre */
+        .theme-toggle-container {
+            text-align: right;
+            padding: 24px 20px 0 0;
+        }
+
+        .toggle-btn {
+            padding: 8px 16px;
+            border: none;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .toggle-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Header */
+        .profile-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-top: 10px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-header .subtitle {
+            font-size: 1.25rem;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .header-links .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Sections du CV */
+        .main-content {
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+
+        .cv-section {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .cv-section h2 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        /* 2. Système de Filtres pour les compétences */
+        .filter-buttons {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .filter-chip {
+            padding: 6px 14px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-color);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        .filter-chip.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.4s ease;
+        }
+        .skill-category.hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .skill-category h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+
+        .skill-category ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .skill-category ul li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .skill-category ul li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: -4px;
+        }
+
+        /* Parcours Académique */
+        .timeline-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+            }
+
+        .time-meta {
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .time-meta .location {
+            color: #64748b;
+            font-weight: 400;
+            margin-left: 8px;
+        }
+
+        .time-content h3 {
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .institution {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        /* 3. Zone Formulaire de contact */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .form-group input, .form-group textarea {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 600px) {
+            .timeline-item {
+                flex-direction: row;
+            }
+            .time-meta {
+                min-width: 160px;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خط الـ Scroll Indicator العلوي -->
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <!-- زر الوضع الليلي -->
+    <div class="theme-toggle-container">
+        <button id="theme-btn" class="toggle-btn">🌙 Mode Sombre</button>
+    </div>
+
+    <!-- En-tête du CV -->
+    <header class="profile-header">
+        <div class="container">
+            <h1>IMRANE ABILLOUCH</h1>
+            <p class="subtitle">Étudiant en Statistique Sanitaire</p>
+            <div class="header-links">
+                <a href="#contact" class="btn">Me Contacter</a>
+                <!-- Modification ici : Ajout du lien direct vers le fichier PDF et de l'attribut download -->
+                <a href="mon-cv.pdf" download="CV_IMRANE_ABILLOUCH.pdf" class="btn btn-secondary">Télécharger le PDF</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <div class="container main-content">
+        
+        <!-- Section À Propos -->
+        <section class="cv-section">
+            <h2>À Propos / Infos Personnelles</h2>
+            <p>Né le 28 novembre 2007, je suis actuellement étudiant en première année à l'ISPITS d'Agadir pour l'année universitaire 2025/2026. Passionné par l'économie, l'analyse de données et le secteur de la santé, je développe mes compétences dans le traitement des données sanitaires et l'apprentissage des outils statistiques appliqués au domaine médical.</p>
+            
+            <div class="contact-info" style="margin-top: 15px;">
+                <p><strong>Email :</strong> imran tesst@gmail.com</p>
+                <p><strong>Téléphone :</strong> +212 694-949575</p>
+            </div>
+        </section>
+
+        <!-- Section Études -->
+        <section class="cv-section">
+            <h2>Parcours Académique</h2>
+            
+            <div class="timeline-item">
+                <div class="time-meta">
+                    <span class="date">2025 - 2026</span>
+                    <span class="location">Agadir</span>
+                </div>
+                <div class="time-content">
+                    <h3>1ère Année — Statistique Sanitaire</h3>
+                    <p class="institution">ISPITS (Institut Supérieur des Professions Infirmières et Techniques de Santé)</p>
+                    <p>Formation axée sur la collecte, la saisie, l'analyse et la gestion des données de santé, la démographie sanitaire et les systèmes d'information hospitaliers.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="time-meta">
+                    <span class="date">2025</span>
+                    <span class="location">Diplôme</span>
+                </div>
+                <div class="time-content">
+                    <h3>Baccalauréat en Sciences Économiques</h3>
+                    <p>Option Économie. Solides bases acquises en économie, comptabilité générale et statistiques descriptives.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Compétences avec Filtre Dynamique -->
+        <section class="cv-section">
+            <h2>Compétences en Développement</h2>
+            
+            <!-- أزرار الفلترة الجديدة -->
+            <div class="filter-buttons">
+                <button class="filter-chip active" data-filter="all">Tous</button>
+                <button class="filter-chip" data-filter="stats">Statistiques</button>
+                <button class="filter-chip" data-filter="digital">Digital</button>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-category" data-cat="stats">
+                    <h3>Statistiques & Santé</h3>
+                    <ul>
+                        <li>Gestion des données sanitaires</li>
+                        <li>Statistiques descriptives</li>
+                        <li>Analyse d'indicateurs de santé publique</li>
+                    </ul>
+                </div>
+                <div class="skill-category" data-cat="digital">
+                    <h3>Outils & Digital</h3>
+                    <ul>
+                        <li>Bureautique (Excel, Word)</li>
+                        <li>Infographie & Design Visuel</li>
+                        <li>Bases en intégration Web (HTML/CSS/JS)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. قسم التواصل الجديد الاحترافي -->
+        <section class="cv-section" id="contact">
+            <h2>Contactez-moi</h2>
+            <form class="contact-form" id="cvForm">
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" placeholder="Votre nom..." required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Adresse Email</label>
+                    <input type="email" id="email" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="4" placeholder="Votre message ici..." required></textarea>
+                </div>
+                <button type="submit" class="btn" style="align-self: flex-start;">Envoyer le message</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 IMRANE ABILLOUCH. Fait main avec HTML, CSS & JS.</p>
+    </footer>
+
+    <!-- كود الجافا سكريبت المطور -->
+    <script>
+        // 1. الوضع الليلي
+        const themeBtn = document.getElementById('theme-btn');
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                themeBtn.textContent = '🌙 Mode Sombre';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeBtn.textContent = '☀️ Mode Clair';
+            }
+        });
+
+        // 2. خط تقدم القراءة العلوي عند التمرير
+        window.onscroll = function() { updateProgressBar() };
+        function updateProgressBar() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.width = scrolled + "%";
+        }
+
+        // 3. نظام فلترة المهارات الدينايمكي
+        const filterButtons = document.querySelectorAll('.filter-chip');
+        const skillCategories = document.querySelectorAll('.skill-category');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // تغيير الزر النشط
+                document.querySelector('.filter-chip.active').classList.remove('active');
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                skillCategories.forEach(category => {
+                    if (filterValue === 'all' || category.getAttribute('data-cat') === filterValue) {
+                        category.classList.remove('hidden');
+                    } else {
+                        category.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 4. التفاعل مع إرسال استمارة التواصل
+        document.getElementById('cvForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const clientName = document.getElementById('name').value;
+            alert(`Merci ${clientName} ! Votre message a été simulé avec succès. (Pour le rendre 100% réel, il faudra l'associer à un service comme Formspree).`);
+            document.getElementById('cvForm').reset();
+        });
+
+        // L'ancien bloc d'écoute "download-alert" a été supprimé pour permettre le téléchargement natif du PDF.
+    </script>
+</body>
+</html>
